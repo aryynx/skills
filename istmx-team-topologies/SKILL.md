@@ -59,7 +59,7 @@ A team-first approach to organization design from Matthew Skelton and Manuel Pai
 | Context | Application | Example |
 |---------|-------------|---------|
 | Target architecture | Shape teams first; expect the architecture to follow | Want decoupled services → small decoupled teams with independent deploys |
-| Reorg proposal | Review it as an architecture change | Tech lead/architect signs off on a team merge, not only HR |
+| Reorg proposal | Review it as an architecture change | Tech lead/istm-craft signs off on a team merge, not only HR |
 | Tangled system | Map actual communication, not the org chart | Chat and review graph reveals hidden coupling between "independent" teams |
 
 ### 2. The Four Fundamental Team Types
@@ -208,9 +208,9 @@ See: [references/case-studies.md](references/case-studies.md)
 
 ## Further Reading
 
-- [*"Team Topologies: Organizing Business and Technology Teams for Fast Flow"*](https://www.amazon.com/Team-Topologies-Organizing-Business-Technology/dp/1942788819?tag=wondelai00-20) by Matthew Skelton & Manuel Pais
-- [*"Accelerate: The Science of Lean Software and DevOps"*](https://www.amazon.com/Accelerate-Software-Performing-Technology-Organizations/dp/1942788339?tag=wondelai00-20) by Nicole Forsgren, Jez Humble & Gene Kim
-- [*"The Mythical Man-Month: Essays on Software Engineering"*](https://www.amazon.com/Mythical-Man-Month-Software-Engineering-Anniversary/dp/0201835959?tag=wondelai00-20) by Frederick P. Brooks Jr.
+- [*"Team Topologies: Organizing Business and Technology Teams for Fast Flow"*](https://www.amazon.com/Team-Topologies-Organizing-Business-Technology/dp/1942788819) by Matthew Skelton & Manuel Pais
+- [*"Accelerate: The Science of Lean Software and DevOps"*](https://www.amazon.com/Accelerate-Software-Performing-Technology-Organizations/dp/1942788339) by Nicole Forsgren, Jez Humble & Gene Kim
+- [*"The Mythical Man-Month: Essays on Software Engineering"*](https://www.amazon.com/Mythical-Man-Month-Software-Engineering-Anniversary/dp/0201835959) by Frederick P. Brooks Jr.
 
 ## About the Authors
 

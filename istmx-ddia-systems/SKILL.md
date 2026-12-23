@@ -16,17 +16,10 @@ metadata:
 | `references/anti-patterns.md` | References module for `istmx-ddia-systems` |
 | `references/batch-stream.md` | References module for `istmx-ddia-systems` |
 | `references/capacity-planning.md` | References module for `istmx-ddia-systems` |
-| `references/chaos-engineering.md` | References module for `istmx-ddia-systems` |
-| `references/data-models.md` | References module for `istmx-ddia-systems` |
-| `references/deployment-strategies.md` | References module for `istmx-ddia-systems` |
-| `references/fault-tolerance.md` | References module for `istmx-ddia-systems` |
 | `references/observability.md` | References module for `istmx-ddia-systems` |
-| `references/partitioning.md` | References module for `istmx-ddia-systems` |
-| `references/replication.md` | References module for `istmx-ddia-systems` |
 | `references/stability-patterns.md` | References module for `istmx-ddia-systems` |
 | `references/storage-engines.md` | References module for `istmx-ddia-systems` |
 | `references/transactions.md` | References module for `istmx-ddia-systems` |
-
 
 # Designing Data-Intensive Applications Framework
 
@@ -69,8 +62,6 @@ Seven domains for reasoning about data-intensive systems:
 | **User profiles with nested data** | Document model for self-contained aggregates | Profile, addresses, and preferences in one MongoDB document |
 | **Social network connections** | Graph model for relationship traversal | Neo4j Cypher: `MATCH (a)-[:FOLLOWS*2]->(b)` for friend-of-friend |
 | **Financial ledger with joins** | Relational model for referential integrity | PostgreSQL foreign keys between accounts, transactions, entries |
-
-See [references/data-models.md](references/data-models.md) when picking relational vs document vs graph or evaluating schema-on-read -- adds the full trade-off matrix and query-language comparisons.
 
 ### 2. Storage Engines
 
@@ -115,8 +106,6 @@ See [references/storage-engines.md](references/storage-engines.md) when a worklo
 | **Multi-region writes** | Multi-leader replication | CockroachDB or Spanner with bounded staleness |
 | **Shopping cart availability** | Leaderless with merge | DynamoDB with last-writer-wins or application-level cart merge |
 
-See [references/replication.md](references/replication.md) when choosing single/multi/leaderless or debugging stale reads -- adds lag anomalies, quorum math, conflict resolution, and CRDTs.
-
 ### 4. Partitioning
 
 **Core concept:** Partitioning (sharding) distributes data across nodes so each handles a subset, enabling horizontal scaling beyond a single machine.
@@ -135,8 +124,6 @@ See [references/replication.md](references/replication.md) when choosing single/
 | **Time-series data** | Key-range partitioning by time + source | Partition by `(sensor_id, date)` to avoid current-day write hotspot |
 | **User data at scale** | Hash partitioning on user ID | Cassandra consistent hashing on `user_id` for even distribution |
 | **Celebrity/hot-key problem** | Key splitting with random suffix | Append random digit to hot key, fan out reads across 10 sub-partitions |
-
-See [references/partitioning.md](references/partitioning.md) when sharding or fighting a hot key -- adds rebalancing strategies, request routing, and local-vs-global secondary index trade-offs.
 
 ### 5. Transactions and Consistency
 
@@ -205,8 +192,6 @@ See [references/batch-stream.md](references/batch-stream.md) when designing a pi
 | **Leader election** | Consensus algorithm (Raft/Paxos) | etcd or ZooKeeper for distributed locks and leader election |
 | **Graceful degradation** | Circuit breaker | Resilience4j: open circuit after 50% failures in 10-second window |
 
-See [references/fault-tolerance.md](references/fault-tolerance.md) when tuning timeouts/retries or adding consensus -- adds fault classification, timeout-tuning math, Raft/Paxos mechanics, and safety/liveness guarantees.
-
 ## Common Mistakes
 
 | Mistake | Why It Fails | Fix |
@@ -235,7 +220,7 @@ See [references/fault-tolerance.md](references/fault-tolerance.md) when tuning t
 
 For the complete treatment with detailed diagrams and research references:
 
-- [*"Designing Data-Intensive Applications"*](https://www.amazon.com/Designing-Data-Intensive-Applications-Reliable-Maintainable/dp/1449373321?tag=wondelai00-20) by Martin Kleppmann
+- [*"Designing Data-Intensive Applications"*](https://www.amazon.com/Designing-Data-Intensive-Applications-Reliable-Maintainable/dp/1449373321) by Martin Kleppmann
 
 ## About the Author
 
@@ -246,7 +231,5 @@ For the complete treatment with detailed diagrams and research references:
 Read and use these bundled files directly when executing this skill:
 - `references/anti-patterns.md`
 - `references/capacity-planning.md`
-- `references/chaos-engineering.md`
-- `references/deployment-strategies.md`
 - `references/observability.md`
 - `references/stability-patterns.md`

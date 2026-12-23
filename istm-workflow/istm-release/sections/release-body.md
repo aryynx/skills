@@ -1,5 +1,3 @@
-<!-- AUTO-GENERATED from release-body.md.tmpl — do not edit directly -->
-<!-- Regenerate: bun run gen:skill-docs -->
 ## Step 2: Per-File Documentation Audit
 
 Read each documentation file and cross-reference it against the diff. Use these generic heuristics
@@ -82,7 +80,7 @@ preserved them. This skill must NEVER do that.
 **Rules:**
 1. Read the entire CHANGELOG.md first. Understand what is already there.
 2. Only modify wording within existing entries. Never delete, reorder, or replace entries.
-3. Never regenerate a CHANGELOG entry from scratch. The entry was written by `/ship` from the
+3. Never regenerate a CHANGELOG entry from scratch. The entry was written by `/istm-ship` from the
    actual diff and commit history. It is the source of truth. You are polishing prose, not
    rewriting history.
 4. If an entry looks wrong or incomplete, use AskUserQuestion — do NOT silently fix it.
@@ -122,7 +120,7 @@ After auditing each file individually, do a cross-doc consistency pass:
 
 ## Step 7: TODOS.md Cleanup
 
-This is a second pass that complements `/ship`'s Step 5.5. Read `review/TODOS-format.md` (if
+This is a second pass that complements `/istm-ship`'s Step 5.5. Read `review/TODOS-format.md` (if
 available) for the canonical TODO item format.
 
 If TODOS.md does not exist, skip this step.
@@ -335,7 +333,7 @@ rm -f /tmp/istm-workflow-pr-body-$$.md /tmp/istm-workflow-pr-body-orig-$$.md
 
 **PR/MR title sync (idempotent, always-on):**
 
-PR titles must always start with `v<VERSION>` — same rule as `/ship`. If Step 8 bumped VERSION after `/ship` had already created the PR, the title is now stale. This sub-step fixes it.
+PR titles must always start with `v<VERSION>` — same rule as `/istm-ship`. If Step 8 bumped VERSION after `/istm-ship` had already created the PR, the title is now stale. This sub-step fixes it.
 
 1. Read the current VERSION:
 
@@ -359,7 +357,7 @@ CURRENT_TITLE=$(glab mr view -F json 2>/dev/null | jq -r .title 2>/dev/null || t
 
 If `CURRENT_TITLE` is empty (no open PR/MR), skip with message "No PR/MR found — skipping title sync."
 
-3. Compute the corrected title using the shared helper (single source of truth — same one `/ship` uses):
+3. Compute the corrected title using the shared helper (single source of truth — same one `/istm-ship` uses):
 
 ```bash
 NEW_TITLE=$(~/.claude/skills/istm-workflow/bin/istm-workflow-pr-title-rewrite.sh "$V" "$CURRENT_TITLE")

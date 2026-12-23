@@ -1,6 +1,6 @@
 ---
 name: istmx-planning
-description: Use when you have a spec or requirements for a multi-step task, before touching code
+description: "Turn a spec or requirements into a plan of small, verifiable tasks and track execution in a progress ledger. Use before touching code on any multi-step task, or when the user asks for an implementation plan or task breakdown."
 ---
 
 <!-- @istmx/skills | istmx-planning -->

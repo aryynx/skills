@@ -1,6 +1,6 @@
 ---
 name: istmx-postgres-design
-description: Use this skill when designing or reviewing a PostgreSQL-specific schema. Covers best-practices, data types, indexing, constraints, performance patterns, and advanced features
+description: "Design or review PostgreSQL schemas: data types, keys, constraints, indexes, partitioning and safe migrations. Use whenever the user writes or reviews CREATE TABLE statements, picks column types or indexes, plans a migration, or asks why a Postgres query is slow."
 ---
 
 <!-- @istmx/skills | istmx-postgres-design -->
@@ -21,9 +21,7 @@ description: Use this skill when designing or reviewing a PostgreSQL-specific sc
 - Deciding whether and how to partition a large table, or how to store semi-structured data.
 - Planning a schema change on a live database without downtime.
 
-The rules and decision points for a PostgreSQL schema. The full data-type catalog, workload
-patterns (update-heavy, insert-heavy, upsert, schema evolution), extensions, JSONB indexing,
-and worked DDL examples are in `references/details.md`; open it when a section below points there.
+The rules and decision points for a PostgreSQL schema.
 
 ## Core Rules
 
@@ -52,7 +50,7 @@ and worked DDL examples are in `references/details.md`; open it when a section b
 - **Booleans**: `BOOLEAN NOT NULL` unless tri-state is required.
 - **Enums**: `CREATE TYPE ... AS ENUM` only for small, stable sets; evolving business values get `TEXT` + `CHECK` or a lookup table.
 - **JSONB** over JSON, indexed with GIN, for optional/semi-structured attributes only.
-- Arrays, ranges, network, geometric, full-text, domain, composite, and vector types, plus TOAST storage and collation control: see `references/details.md`.
+- Arrays, ranges, network, geometric, full-text, domain, composite, and vector types also exist; check the PostgreSQL docs before using them.
 
 ### Types to avoid
 
@@ -128,11 +126,4 @@ CREATE INDEX profiles_attrs_gin ON profiles USING GIN (attrs);
 
 ## Going deeper
 
-`references/details.md` holds the material this file only names:
-
-- The full data-type catalog: TOAST storage, collations, arrays, ranges, network, geometric, text search, domains, composites, vectors.
-- Table types (`TEMPORARY`, `UNLOGGED`) and row-level security.
-- Constraint and index notes, and partitioning DDL for RANGE, LIST, and HASH.
-- Workload patterns: update-heavy, insert-heavy, upsert design, safe schema evolution.
-- Generated columns and extensions (`pg_trgm`, `citext`, `timescaledb`, `postgis`, `pgvector`, and more).
-- JSONB indexing strategies, including `jsonb_path_ops` and extracted B-tree columns.
+See `references/sql-optimization-patterns.md` for query optimization patterns.

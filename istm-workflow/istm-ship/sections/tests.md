@@ -1,5 +1,3 @@
-<!-- AUTO-GENERATED from tests.md.tmpl — do not edit directly -->
-<!-- Regenerate: bun run gen:skill-docs -->
 ## Step 4: Test Framework Bootstrap
 
 ## Test Framework Bootstrap
@@ -362,7 +360,7 @@ Map runner → test file: `post_generation_eval_runner.rb` → `post_generation_
 
 **3. Run affected suites at `EVAL_JUDGE_TIER=full`:**
 
-`/ship` is a pre-merge gate, so always use full tier (Sonnet structural + Opus persona judges).
+`/istm-ship` is a pre-merge gate, so always use full tier (Sonnet structural + Opus persona judges).
 
 ```bash
 EVAL_JUDGE_TIER=full EVAL_VERBOSE=1 bin/test-lane --eval test/evals/<suite>_eval_test.rb 2>&1 | tee /tmp/ship_evals.txt
@@ -373,7 +371,7 @@ If multiple suites need to run, run them sequentially (each needs a test lane). 
 **Long eval suites (30+ min): launch detached so a turn boundary can't kill them.**
 A plain backgrounded eval lives in the harness's process group and dies to a
 SIGTERM ("polite quit") on a turn boundary, a stopped monitor, or an interruption
-(observed mid-`/ship`: `script terminated by signal SIGTERM`). Run it through
+(observed mid-`/istm-ship`: `script terminated by signal SIGTERM`). Run it through
 `~/.claude/skills/istm-workflow/bin/istm-workflow-detach` instead — it survives in its own
 session, serializes against other worktrees via a machine lock (no API
 saturation), and writes a guaranteed `### istm-workflow-detach EXIT=<code> ###` sentinel:
@@ -398,6 +396,6 @@ poller is reaped.
 |------|------|----------------|------|
 | `fast` (Haiku) | Dev iteration, smoke tests | ~5s (14x faster) | ~$0.07/run |
 | `standard` (Sonnet) | Default dev, `bin/test-lane --eval` | ~17s (4x faster) | ~$0.37/run |
-| `full` (Opus persona) | **`/ship` and pre-merge** | ~72s (baseline) | ~$1.27/run |
+| `full` (Opus persona) | **`/istm-ship` and pre-merge** | ~72s (baseline) | ~$1.27/run |
 
 ---

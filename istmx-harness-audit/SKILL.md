@@ -185,7 +185,7 @@ This skill adapts the open **AI Developer Toolkit** methodology (6 Software Fact
 - [`@istmx/skills` CLI](https://github.com/wondelai/harness-audit) — run `npx @istmx/skills` locally or in CI
 - [Dan Shapiro — The Five Levels: From Spicy Autocomplete to the Dark Factory](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/)
 - [The AI Engineering Handbook & Role Books (Developer, Tech Lead, CTO)](https://developertoolkit.ai/en/books/)
-- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052?tag=wondelai00-20) by Michael Feathers — characterization tests and seams for building trustworthy test oracles
+- [*"Working Effectively with Legacy Code"*](https://www.amazon.com/Working-Effectively-Legacy-Michael-Feathers/dp/0131177052) by Michael Feathers — characterization tests and seams for building trustworthy test oracles
 
 ## Included References, Templates & Scripts (`@istmx/skills`)
 

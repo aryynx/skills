@@ -2,6 +2,26 @@
 
 All notable changes to `@istmx/skills` are documented in this file.
 
+## [3.1.0] - Unreleased
+
+### Changed
+- Workflow skills no longer use `.istm-context/`. Context lives in root `AGENTS.md`, `architecture.md`, `project-overview.md` and `design.md`; specs, scope, reviews, releases and postmortems live under `docs/`; caches under `.agents/cache/`. Existing projects need to move these files.
+
+### Added
+- `istm-workflow` group install and a `--claude` flag that installs into `.claude/skills/`.
+
+### Fixed
+- Skill names now match their folders, and weak descriptions were rewritten.
+- Removed about 800 lines of unusable setup from each of 8 workflow skills, including telemetry prompts.
+- `/architect` references now point at `/istm-craft`.
+- Removed empty and missing reference links; corrected GitHub Actions pinning and PostgreSQL advice.
+- `npm test` now lints every skill.
+- `istm-gain` reports measured results only; the unsupported percentages are gone.
+- Removed borrowed branding, affiliate tags and unused `.tmpl` files. Upstream copyright notices are in `THIRD_PARTY_NOTICES.md` and each adapted skill's `NOTICE`.
+- `istmx-diagnose-agent` files issues to the correct GitHub repository.
+- `scan_secrets.sh`, `validate_dockerfile.sh` and `check_security_headers.sh` exited early without a report.
+- `istmx-architecture` template filename (`AGENTS.md`) and marker names now match the skill.
+
 ## [3.0.1] - 2026-12-04
 
 ### Breaking Changes

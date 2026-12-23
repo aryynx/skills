@@ -123,7 +123,7 @@ Average score determines priority: >7 = Critical (fix before release), 5-7 = Hig
 
 ### A08: Software and Data Integrity Failures
 - Verify integrity of all CI/CD artifacts: sign Docker images (cosign/Notary), verify checksums on downloaded binaries, use lock files for dependency integrity.
-- Pin CI/CD action versions to SHA, not tags: `uses: actions/checkout@a81bbbf` not `uses: actions/checkout@v4`. Tags can be moved; SHAs cannot.
+- Pin CI/CD action versions to SHA, not tags: `uses: actions/checkout@<full 40 character commit SHA>` not `uses: actions/checkout@v4`. Tags can be moved; SHAs cannot.
 - Implement Subresource Integrity (SRI) for any third-party scripts loaded from CDNs.
 
 ### A09: Security Logging and Monitoring Failures
@@ -178,7 +178,7 @@ After implementing security controls, verify:
 
 ## Failure Recovery
 - **Security vulnerability reported**: Assess severity with DREAD within 1 hour. Critical (>7): patch within 24 hours, notify affected users. High (5-7): patch within 7 days. Medium (3-5): patch within 30 days. Low (<3): add to backlog.
-- **Secret exposed in git**: Immediately: (1) rotate the secret, (2) revoke the old secret, (3) search logs for unauthorized usage during exposure window, (4) use `git filter-branch` or BFG to remove from history, (5) force-push. Notify affected users if data access is possible.
+- **Secret exposed in git**: Immediately: (1) rotate the secret, (2) revoke the old secret, (3) search logs for unauthorized usage during exposure window, (4) use `git filter-repo` or BFG to remove from history, (5) force-push. Notify affected users if data access is possible.
 - **DDoS detected**: Enable CDN-level DDoS protection (Cloudflare Under Attack Mode, AWS Shield). Increase rate limiting thresholds. Enable geo-blocking if attack originates from a specific region. Scale up infrastructure only as a last resort — it is expensive and the attacker can scale too.
 - **Compromised credentials**: Immediately: (1) disable the compromised account, (2) rotate all secrets the account had access to, (3) review audit logs for the account's actions during the compromise window, (4) notify the user and require password reset with MFA re-enrollment. If the compromised account is a service account, additionally check all systems it had access to for signs of lateral movement.
 - **Failed security scan blocking deploy**: Never bypass the scan. Read the findings. If it is a true positive, fix it. If it is a false positive, add an explicit suppression with a comment explaining why and a review date (max 90 days). If the scan tool is broken, fix the tool — do not disable it.

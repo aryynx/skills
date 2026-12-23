@@ -22,6 +22,9 @@ npx @istmx/skills <skill-name> --project
 # Install globally for all projects
 npx @istmx/skills <skill-name> --global
 
+# Claude Code: install into .claude/skills/ instead of .agents/skills/
+npx @istmx/skills <skill-name> --project --claude
+
 # List all available skills and commands
 npx @istmx/skills --list
 ```
@@ -68,7 +71,14 @@ npx @istmx/skills --list
 
 ## Workflow Skills (`istm-workflow`)
 
-Install any day-to-day workflow skill individually:
+Install **all** workflow skills at once:
+
+```bash
+npx @istmx/skills istm-workflow --project   # all istm-* skills → ./.agents/skills/
+npx @istmx/skills istm-workflow --global    # all istm-* skills → ~/.agents/skills/
+```
+
+Or install any day-to-day workflow skill individually:
 
 ```bash
 npx @istmx/skills istm-craft
@@ -107,4 +117,4 @@ Instead of hidden context folders, `istmx-architecture` manages three root-level
 ## Links
 - **Website**: [https://skills.istmx.xyz](https://skills.istmx.xyz)
 - **Repository**: [https://github.com/istmX/skills](https://github.com/istmX/skills)
-- **License**: MIT
+- **License**: MIT ([third party notices](THIRD_PARTY_NOTICES.md))

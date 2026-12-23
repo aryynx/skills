@@ -1,5 +1,3 @@
-<!-- AUTO-GENERATED from audit-phases.md.tmpl — do not edit directly -->
-<!-- Regenerate: bun run gen:skill-docs -->
 **Scope gate (read first).** This section holds every scope-dependent phase (2-11), but you run ONLY the phases your resolved mode selected back in `## Mode Resolution` (always-loaded in the skeleton). Phases 0, 1, 12, 13, 14 always run; Phases 2-11 are scope-gated. "Execute in full" means work through this section applying that selection, NOT run a phase your mode did not select just because its prose lives here. Example: `--owasp` runs Phase 9 from this section, not Phases 2-8/10/11.
 
 ### Phase 2: Secrets Archaeology
@@ -11,7 +9,7 @@ greps below target (AKIA, ghp_, sk-ant-, sk_live_, xoxb-, `-----BEGIN ... PRIVAT
 KEY-----`, etc.) are the same set `/spec`'s in-flight redaction blocks on. The full
 3-tier taxonomy (HIGH credentials, MEDIUM PII/legal/internal, LOW) is generated from
 and lives in `lib/redact-patterns.ts` — the single source of truth shared by the
-`istm-workflow-redact` engine, `/spec`, `/ship`, and the `/document-*` skills.
+`istm-workflow-redact` engine, `/spec`, `/istm-ship`, and the `/document-*` skills.
 
 **Git history — known secret prefixes:**
 ```bash

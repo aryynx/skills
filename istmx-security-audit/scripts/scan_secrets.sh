@@ -94,7 +94,7 @@ scan_file() {
                     line_content="${line_content:0:100}..."
                 fi
                 FINDINGS+=("$name|$file|$line_num|$line_content")
-                ((FINDING_COUNT++))
+                FINDING_COUNT=$((FINDING_COUNT+1))
             done <<< "$matches"
         fi
     done

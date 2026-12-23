@@ -48,7 +48,7 @@ This guide covers scalable backend system design, database architecture, API dev
 - When Redis is used for caching, set TTLs explicitly on every key and use cache-aside (lazy loading) rather than write-through unless write latency is more important than read consistency.
 - When processing large datasets, use cursor-based pagination instead of OFFSET/LIMIT because OFFSET scans and discards rows, degrading linearly with page depth.
 - When designing a new service, ensure it is stateless so any instance can handle any request; store session data in Redis or a database so horizontal scaling requires only adding instances behind the load balancer.
-- When adding a new query path, run `EXPLAIN ANALYZE` before merging and reject any query that performs a sequential scan on a table with more than 10k rows -- add an index or rewrite the query.
+- When adding a new query path, run `EXPLAIN ANALYZE` before merging and investigate sequential scans on large tables that return only a few rows. A sequential scan is often the right plan when a query reads much of the table.
 - When introducing a cache layer, define an explicit invalidation strategy (TTL, event-driven purge, or versioned keys) in the design doc before implementation to prevent stale reads.
 
 ### Security
@@ -73,13 +73,13 @@ This guide covers scalable backend system design, database architecture, API dev
 
 ### Data Migration Rules
 - When altering a table with >1M rows, use online schema change tools (pt-online-schema-change, gh-ost) — never `ALTER TABLE` directly on a hot table in production.
-- When adding a column, make it nullable or provide a default. Adding a NOT NULL column without a default locks the table for the duration of the backfill.
+- When adding a column, make it nullable or provide a default. Adding a NOT NULL column without a default fails on a table that has rows. On PostgreSQL 11 and later a constant default is instant; a volatile default rewrites the table.
 - When renaming a column, use expand-migrate-contract: add new column → dual-write → migrate reads → drop old column. Never rename in-place on a live system.
 - When adding an index on a table with >10M rows, use `CREATE INDEX CONCURRENTLY` (PostgreSQL) to avoid locking writes.
 
 ## Self-Verification Protocol
 After designing or implementing backend changes, verify:
-- Run `EXPLAIN ANALYZE` on every new or modified query against production-like data volume. Reject sequential scans on tables >10k rows.
+- Run `EXPLAIN ANALYZE` on every new or modified query against production-like data volume. Investigate sequential scans that discard most of the rows they read.
 - For every new endpoint, test with: valid input (200), missing auth (401), wrong role (403), invalid input (400), and a load test at 10x expected QPS.
 - Verify circuit breakers by killing a downstream dependency and confirming the service degrades gracefully (returns cached data or a meaningful error) instead of cascading failure.
 - Check that all environment-specific values (URLs, credentials, feature flags) come from environment variables, not hardcoded strings.

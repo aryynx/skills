@@ -1,6 +1,6 @@
 ---
 name: istmx-multi-agent
-description: Use when executing implementation plans with independent tasks in the current session
+description: "Execute an implementation plan with a fresh subagent per task, review after each, and a final whole-branch review. Use when a plan has mostly independent tasks and the user wants subagents, parallel work or delegated execution."
 ---
 
 <!-- @istmx/skills | istmx-multi-agent -->

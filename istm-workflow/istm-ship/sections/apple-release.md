@@ -1,5 +1,3 @@
-<!-- AUTO-GENERATED from apple-release.md.tmpl — do not edit directly -->
-<!-- Regenerate: bun run gen:skill-docs -->
 # Apple App Store release
 
 <!-- Ported from time-attack/istm-workflow (istm 2) APPLE-RELEASE.md, refined

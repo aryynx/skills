@@ -1,19 +1,19 @@
 ---
 name: istm-craft
 allowed-tools: Bash, Read, Grep, Glob, Write, Edit, Agent, AskUserQuestion
-description: "Run /istm-craft to design and architect a new feature. It strictly reads the global .istm-context/ blueprints and generates a detailed build spec in .istm-context/specs/, perfectly adhering to the established UI tokens, motion logic, and system constraints."
+description: "Run /istm-craft to design and architect a new feature. It strictly reads the root AGENTS.md, architecture.md, project-overview.md and design.md blueprints and generates a detailed build spec in docs/specs/, perfectly adhering to the established UI tokens, motion logic, and system constraints."
 ---
 
 
 ## Documentation & URL Handling
 - **Bleeding-Edge Frameworks**: If the user provides a URL to official documentation in their prompt (e.g., Next.js 16 updates, Langchain docs), you MUST use your web reading tools to fetch and read that URL before writing any code.
 - **Override Training Data**: The syntax and patterns found in the provided URLs absolutely override your internal training data.
-- **Cache for the Future**: If you learn a critical breaking change from a URL, document it in a markdown file inside `.istm-context/docs/` (create the folder if it doesn't exist) so you and other agents can reference it in future sessions without re-fetching.
+- **Cache for the Future**: If you learn a critical breaking change from a URL, document it in a markdown file inside `docs/notes/` (create the folder if it doesn't exist) so you and other agents can reference it in future sessions without re-fetching.
 - **When in Doubt**: If you are building with a framework and are unsure about the latest syntax, ask the user to provide the official documentation link.
 
 ## What this skill does
 
-This is the Day-to-Day Feature Architect. When the engineer requests a new feature, `/istm-craft` interviews them, weighs the options, and writes a detailed feature specification into `.istm-context/specs/`. 
+This is the Day-to-Day Feature Architect. When the engineer requests a new feature, `/istm-craft` interviews them, weighs the options, and writes a detailed feature specification into `docs/specs/`. 
 
 Unlike standard AI generation, `/istm-craft` is strictly bound to the project's global blueprints. It enforces the pre-existing design tokens, motion logic, and architecture.
 
@@ -21,9 +21,9 @@ Unlike standard AI generation, `/istm-craft` is strictly bound to the project's 
 
 ### Step 1: The Context Lock
 Before asking any questions, you MUST silently read the global blueprints to understand the constraints you are working under:
-- Read `.istm-context/architecture.md` (for the database, backend, and API constraints).
-- Read `.istm-context/design.md` (for typography, color tokens, and the Dual Motion standard).
-- Read `.istm-context/project-overview.md` (for business logic context).
+- Read `architecture.md` (for the database, backend, and API constraints).
+- Read `design.md` (for typography, color tokens, and the Dual Motion standard).
+- Read `project-overview.md` (for business logic context).
 
 ### Step 2: The Hyper-Focused Interview
 Ask the engineer targeted questions to design ONE specific feature. 
@@ -32,12 +32,12 @@ Ask the engineer targeted questions to design ONE specific feature.
 - ASK for business requirements and edge cases.
 
 ### Step 3: Spec Generation
-Write the feature design into a new file: `.istm-context/specs/NNNN-feature-name.md`.
+Write the feature design into a new file: `docs/specs/NNNN-feature-name.md`.
 The spec must include:
 - **Summary & Requirements**: What the feature does and acceptance criteria.
 - **Step 1: Global Setup (CSS & Layouts)**: The very first step of the Build Plan must dictate setting up the global CSS (`globals.css` or `index.css`) with clean semantic Tailwind v4 tokens and configuring the root layout wrapper (`layout.tsx`).
 - **UI & Architecture**: 
-  - How it implements `.istm-context/design.md` (typography hierarchy, semantic colors, motion curves).
+  - How it implements `design.md` (typography hierarchy, semantic colors, motion curves).
   - **Primitive Reuse Priority**: Reusable atoms (Buttons, Inputs, Dialogs, Tooltips, Sheets) MUST be imported from `@/components/ui/` (Shadcn UI). Never invent bespoke unaccessible `<div>` and `<button>` hacks.
   - **Tailwind v4 Semantic Standard**: Strictly FORBID ugly inline arbitrary variables like `bg-[var(--background)]`. Mandate clean semantic tokens (`bg-background`, `text-foreground`, `bg-muted`, `border-border`, `bg-card`).
   - **Stack-Idiomatic Structure**: Respect native framework conventions (App Router `app/`, etc.) without artificial nesting layers.

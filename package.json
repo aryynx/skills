@@ -1,11 +1,11 @@
 {
   "name": "@istmx/skills",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "Modular backend, architecture, systems, and engineering workflow skills for AI coding agents. Install individual skills into .agents/skills/ — https://skills.istmx.xyz",
   "type": "module",
   "bin": "bin/cli.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scripts/lint-skills.js"
   },
   "repository": {
     "type": "git",

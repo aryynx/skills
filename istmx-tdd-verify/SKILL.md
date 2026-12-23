@@ -1,6 +1,6 @@
 ---
 name: istmx-tdd-verify
-description: Use when implementing any feature or bugfix, before writing implementation code
+description: "Test first development, root cause debugging and a fresh verification gate. Use when implementing a feature or bugfix, when tests fail unexpectedly, or before claiming any work is complete or fixed."
 ---
 
 <!-- @istmx/skills | istmx-tdd-verify -->

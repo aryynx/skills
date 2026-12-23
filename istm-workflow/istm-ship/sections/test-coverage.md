@@ -1,5 +1,3 @@
-<!-- AUTO-GENERATED from test-coverage.md.tmpl — do not edit directly -->
-<!-- Regenerate: bun run gen:skill-docs -->
 ## Step 7: Test Coverage Audit
 
 **Dispatch this step as a subagent** using the Agent tool with `subagent_type: "general-purpose"`. The subagent runs the coverage audit in a fresh context window — the parent only sees the conclusion, not intermediate file reads. This is context-rot defense.
@@ -220,7 +218,7 @@ Using the coverage percentage from the diagram in substep 4 (the `COVERAGE: X/Y 
 
 ### Test Plan Artifact
 
-After producing the coverage diagram, write a test plan artifact so `/qa` and `/qa-only` can consume it:
+After producing the coverage diagram, write a test plan artifact so `/istm-qa` and `/qa-only` can consume it:
 
 ```bash
 eval "$(~/.claude/skills/istm-workflow/bin/istm-workflow-slug 2>/dev/null)" && mkdir -p ~/.istm-workflow/projects/$SLUG

@@ -57,7 +57,7 @@ check_header() {
     local name="$1"
     local required_value="${2:-}"
     local value
-    value=$(echo "$FULL_HEADERS" | grep -i "^${name}:" | head -1 | sed "s/^${name}: *//i" | tr -d '\r')
+    value=$(echo "$FULL_HEADERS" | grep -i "^${name}:" | head -1 | sed "s/^${name}: *//i" | tr -d '\r' || true)
 
     if [[ -z "$value" ]]; then
         RESULTS["$name"]="MISSING"
@@ -85,9 +85,9 @@ FAIL_COUNT=0
 
 for key in "${!GRADES[@]}"; do
     case "${GRADES[$key]}" in
-        PASS) ((PASS_COUNT++)) ;;
-        WARN) ((WARN_COUNT++)) ;;
-        FAIL) ((FAIL_COUNT++)) ;;
+        PASS) PASS_COUNT=$((PASS_COUNT+1)) ;;
+        WARN) WARN_COUNT=$((WARN_COUNT+1)) ;;
+        FAIL) FAIL_COUNT=$((FAIL_COUNT+1)) ;;
     esac
 done
 

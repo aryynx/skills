@@ -1,6 +1,6 @@
 ---
 name: istmx-code-review
-description: "Lead complex software implementation, architecture decisions, and reliable delivery across any modern technology stack. Use when you need pragmatic architecture tradeoffs, technical plan creation from ambiguous requirements, code quality improvements, production-safe rollout strategies, observability setup, or senior engineering judgment on maintainability, testing, and operational reliability."
+description: "Request, perform and respond to code review on a bounded diff, with technical pushback, architecture decision records and design docs. Use when the user asks to review a change, commit range or PR, respond to review feedback, or write an ADR or design doc."
 metadata:
   version: "1.0.0"
 ---

@@ -73,19 +73,19 @@ WARN_COUNT=0
 
 pass() {
     echo "- [x] **PASS** -- $1"
-    ((PASS_COUNT++))
+    PASS_COUNT=$((PASS_COUNT+1))
 }
 
 fail() {
     echo "- [ ] **FAIL** -- $1"
     echo "  - Recommendation: $2"
-    ((FAIL_COUNT++))
+    FAIL_COUNT=$((FAIL_COUNT+1))
 }
 
 warn() {
     echo "- [ ] **WARN** -- $1"
     echo "  - Recommendation: $2"
-    ((WARN_COUNT++))
+    WARN_COUNT=$((WARN_COUNT+1))
 }
 
 echo "## Dockerfile Lint: \`$(basename "$DOCKERFILE")\`"

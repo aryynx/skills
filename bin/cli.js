@@ -74,14 +74,19 @@ async function discoverSkills() {
   return skills;
 }
 
+const SKILL_GROUPS = {
+  'istm-workflow': (skills) => skills.filter((s) => s.group === 'Workflow')
+};
+
 function parseArgs(argv) {
-  const flags = { global: false, project: false, list: false, help: false };
+  const flags = { claude: false, global: false, project: false, list: false, help: false };
   const requestedSkills = [];
 
   for (const arg of argv) {
     if (arg === 'install') continue;
     if (arg === '--global' || arg === '-g') flags.global = true;
     else if (arg === '--project' || arg === '-p') flags.project = true;
+    else if (arg === '--claude') flags.claude = true;
     else if (arg === '--list' || arg === '-l') flags.list = true;
     else if (arg === '--help' || arg === '-h') flags.help = true;
     else if (!arg.startsWith('-')) requestedSkills.push(arg);
@@ -95,16 +100,19 @@ function printCatalog(skills) {
   console.log('Install any skill directly:');
   console.log(chalk.cyan('  npx @istmx/skills <skill-name>             ') + chalk.dim('(prompts for Global or Project)'));
   console.log(chalk.cyan('  npx @istmx/skills <skill-name> --project   ') + chalk.dim('(installs to ./.agents/skills/<skill>)'));
-  console.log(chalk.cyan('  npx @istmx/skills <skill-name> --global    ') + chalk.dim('(installs to ~/.agents/skills/<skill>)\n'));
+  console.log(chalk.cyan('  npx @istmx/skills <skill-name> --global    ') + chalk.dim('(installs to ~/.agents/skills/<skill>)'));
+  console.log(chalk.cyan('  npx @istmx/skills <skill-name> --claude    ') + chalk.dim('(uses .claude/skills/ for Claude Code)\n'));
 
   console.log(chalk.bold('Core Skills (istmx-*):'));
   for (const s of skills.filter((x) => x.group === 'Core')) {
     console.log(`  ${chalk.cyan(`npx @istmx/skills ${s.name}`.padEnd(42))} ${chalk.dim(s.desc)}`);
   }
 
+  console.log(chalk.cyan('  npx @istmx/skills istm-workflow --project') + chalk.dim('  (installs ALL workflow skills)\n'));
+
   const workflow = skills.filter((x) => x.group === 'Workflow');
   if (workflow.length > 0) {
-    console.log(chalk.bold('\nWorkflow Skills (istm-workflow):'));
+    console.log(chalk.bold('Workflow Skills (istm-workflow):'));
     for (const s of workflow) {
       console.log(`  ${chalk.cyan(`npx @istmx/skills ${s.name}`)}`);
     }
@@ -124,14 +132,26 @@ async function main() {
 
   const selectedSkills = [];
   for (const name of requestedSkills) {
+    const groupResolver = SKILL_GROUPS[name];
+    if (groupResolver) {
+      const groupSkills = groupResolver(skills);
+      if (groupSkills.length === 0) {
+        console.error(chalk.red(`Group "${name}" has no skills.`));
+        process.exit(1);
+      }
+      console.log(chalk.cyan(`\nInstalling ${groupSkills.length} skills from group "${name}"...\n`));
+      selectedSkills.push(...groupSkills);
+      continue;
+    }
     const match = skills.find((s) => s.name === name);
     if (!match) {
-      console.error(chalk.red(`Unknown skill: "${name}". Run "npx @istmx/skills --list" to see available skills.`));
+      console.error(chalk.red(`Unknown skill or group: "${name}". Run "npx @istmx/skills --list" to see available skills.`));
       process.exit(1);
     }
     selectedSkills.push(match);
   }
 
+  const agentDir = flags.claude ? '.claude' : '.agents';
   let installScope = flags.global ? 'global' : flags.project ? 'project' : null;
   if (!installScope) {
     const scopeAnswer = await prompts({
@@ -139,8 +159,8 @@ async function main() {
       name: 'scope',
       message: 'Where should the skill(s) be installed?',
       choices: [
-        { title: `Project (${path.join(process.cwd(), '.agents', 'skills')})`, value: 'project' },
-        { title: `Global  (${path.join(os.homedir(), '.agents', 'skills')})`, value: 'global' }
+        { title: `Project (${path.join(process.cwd(), agentDir, 'skills')})`, value: 'project' },
+        { title: `Global  (${path.join(os.homedir(), agentDir, 'skills')})`, value: 'global' }
       ]
     });
 
@@ -152,7 +172,7 @@ async function main() {
   }
 
   const baseDir = installScope === 'global' ? os.homedir() : process.cwd();
-  const targetSkillsDir = path.join(baseDir, '.agents', 'skills');
+  const targetSkillsDir = path.join(baseDir, agentDir, 'skills');
 
   await fs.mkdir(targetSkillsDir, { recursive: true });
   console.log(chalk.cyan(`\n⚙ Installing into ${targetSkillsDir}...\n`));
